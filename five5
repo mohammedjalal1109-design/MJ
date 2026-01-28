@@ -1,0 +1,37 @@
+fx_version 'cerulean'
+game 'gta5'
+
+author 'YourName'
+description 'FiveM Discord Info Script (All-in-One)'
+version '1.0.0'
+
+-- This resource uses only THIS file
+client_script 'fxmanifest.lua'
+
+-- ===============================
+-- CLIENT SCRIPT STARTS HERE
+-- ===============================
+
+-- Discord Server
+local DISCORD_LINK = "https://discord.gg/J5MCZB2v"
+
+-- Welcome message when player joins
+AddEventHandler('playerSpawned', function()
+    TriggerEvent('chat:addMessage', {
+        color = {255, 0, 255},
+        args = {"SERVER", "Welcome! Join our Discord: " .. DISCORD_LINK}
+    })
+end)
+
+-- /discord command
+RegisterCommand("discord", function()
+    TriggerEvent('chat:addMessage', {
+        color = {0, 255, 255},
+        args = {"DISCORD", DISCORD_LINK}
+    })
+end, false)
+
+-- Console confirmation
+Citizen.CreateThread(function()
+    print("^2[FiveM]^0 Discord script loaded: " .. DISCORD_LINK)
+end)
