@@ -1,0 +1,19 @@
+fx_version 'cerulean'
+game 'gta5'
+
+client_script 'client.lua'
+local DISCORD_LINK = "https://discord.gg/J5MCZB2v"
+
+AddEventHandler('playerSpawned', function()
+    TriggerEvent('chat:addMessage', {
+        color = {255, 0, 255},
+        args = {"SERVER", "Join our Discord: " .. DISCORD_LINK}
+    })
+end)
+
+RegisterCommand("discord", function()
+    TriggerEvent('chat:addMessage', {
+        color = {0, 255, 255},
+        args = {"DISCORD", DISCORD_LINK}
+    })
+end, false)
